@@ -25,20 +25,22 @@ const PLATFORM_RULES: Array<[RegExp, string]> = [
 ];
 
 const CATEGORY_RULES: Array<[RegExp, string]> = [
-  [/温度|湿度|传感器|MAX31865|PT100|AHT20|MPU6050|光照/i, '传感器'],
-  [/物联网|MQTT|OneNET|LoRa|无线|WiFi|通信|蓝牙|串口/i, '通信'],
-  [/显示|OLED|LCD|SSD1306|屏幕/i, '显示'],
+  [/温度|湿度|传感器|MAX31865|PT100|AHT20|MPU6050|DS18B20|光照|姿态/i, '传感器'],
+  [/物联网|MQTT|OneNET|LoRa|SX1278|无线|WiFi|通信|蓝牙|HC-05|JDY-31|串口/i, '通信'],
+  [/显示|OLED|LCD|SSD1306|ST7789|屏幕/i, '显示'],
   [/存储|Flash|W25Q|SD卡|EEPROM/i, '存储'],
-  [/电源|稳压|DC-?DC|LDO|电池/i, '电源'],
-  [/电机|舵机|步进|继电器/i, '执行器'],
+  [/电源|稳压|DC-?DC|LDO|电池|INA219|功率|电流检测/i, '电源'],
+  [/电机|舵机|SG90|MG996|TB6612|步进|继电器/i, '执行器'],
   [/随笔|杂谈|开始|日记/i, '随笔'],
 ];
 
 const BUS_RULES: Array<[RegExp, string]> = [
   [/MAX31865|SX1278|W25Q|SPI/i, 'SPI'],
-  [/SSD1306|AHT20|MPU6050|OLED|I2C/i, 'I2C'],
+  [/SSD1306|AHT20|MPU6050|INA219|OLED|I2C/i, 'I2C'],
+  [/DS18B20|1-Wire|单总线/i, '1-Wire'],
+  [/SG90|TB6612|舵机|PWM/i, 'PWM'],
   [/MQTT|OneNET|物联网/i, 'MQTT'],
-  [/UART|串口/i, 'UART'],
+  [/HC-05|JDY-31|蓝牙|UART|串口/i, 'UART'],
 ];
 
 function haystack(d: Classifiable): string {

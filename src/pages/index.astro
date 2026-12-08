@@ -34,57 +34,20 @@ const postEntries: Entry[] = posts.map((p) => ({
   meta: `${busOf(p.data)} · ${p.data.pubDate.toLocaleDateString('zh-CN')} · 更新于 ${shortDate(p.data.pubDate)}`,
 }));
 
-/* ── 整理中的模块（还没写成文章的） ── */
-const plannedEntries: Entry[] = [
-  {
-    kind: 'planned',
-    title: 'SX1278 LoRa 无线模块',
-    desc: '433MHz 远距离透传，包含寄存器配置、中断收发与低功耗休眠流程，两块板就能跑通。',
-    platform: 'ESP32',
-    category: '通信',
-    bus: 'SPI',
-    difficulty: '硬核',
-    meta: 'SPI · 图文还在整理，先把接线跑通了',
-  },
-  {
-    kind: 'planned',
-    title: 'W25Q64 SPI Flash',
-    desc: '8MB 串行 Flash，带扇区擦写、页编程与简易磨损均衡的工程封装。',
-    platform: 'STM32',
-    category: '存储',
-    bus: 'SPI',
-    difficulty: '进阶',
-    meta: 'SPI · 图文还在整理，先把接线跑通了',
-  },
-  {
-    kind: 'planned',
-    title: 'AHT20 温湿度传感器',
-    desc: '出厂校准的温湿度一体传感器，含 CRC 校验与浮点换算公式推导。',
-    platform: '通用',
-    category: '传感器',
-    bus: 'I2C',
-    difficulty: '入门',
-    meta: 'I2C · 图文还在整理，先把接线跑通了',
-  },
-  {
-    kind: 'planned',
-    title: 'SSD1306 OLED 显示屏',
-    desc: '0.96 寸 OLED，两线驱动，内置中英文字库与绘图 API，附取模工具。',
-    platform: 'STM32',
-    category: '显示',
-    bus: 'I2C',
-    difficulty: '入门',
-    meta: 'I2C · 图文还在整理，先把接线跑通了',
-  },
-];
+/* ── 整理中的模块（SX1278 / W25Q64 / AHT20 / SSD1306 已全部发布为正式文章） ── */
+const plannedEntries: Entry[] = [];
 
 const entries: Entry[] = [...postEntries, ...plannedEntries];
 
 /* ── 按数据算出分组，不写死 ── */
 const platformFacets = uniqBy(entries.map((e) => e.platform), 'platform');
 const categoryFacets = uniqBy(entries.map((e) => e.category), 'category');
+const BUS_ORDER = ['I2C', 'SPI', 'UART', 'PWM', '1-Wire', 'MQTT', 'NOTE'];
+const busFacets = [...new Set(entries.map((e) => e.bus))].sort(
+  (a, b) => (BUS_ORDER.indexOf(a) < 0 ? 99 : BUS_ORDER.indexOf(a)) - (BUS_ORDER.indexOf(b) < 0 ? 99 : BUS_ORDER.indexOf(b))
+);
 
-const countBy = (key: 'platform' | 'category', value: string) =>
+const countBy = (key: 'platform' | 'category' | 'bus', value: string) =>
   entries.filter((e) => e[key] === value).length;
 ---
 
@@ -235,6 +198,18 @@ const countBy = (key: 'platform' | 'category', value: string) =>
             </button>
           ))}
         </div>
+
+        <div class="filter-row" data-group="bus">
+          <span class="filter-label">接口</span>
+          <button class="chip is-active" type="button" data-value="all" aria-pressed="true">
+            全部 <em>{entries.length}</em>
+          </button>
+          {busFacets.map((v) => (
+            <button class="chip" type="button" data-value={v} aria-pressed="false">
+              {v} <em>{countBy('bus', v)}</em>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div class="card-grid" id="cardGrid">
@@ -245,6 +220,7 @@ const countBy = (key: 'platform' | 'category', value: string) =>
               href={item.href}
               data-platform={item.platform}
               data-category={item.category}
+              data-bus={item.bus}
             >
               <div class="card-top">
                 <span class="tag tag-platform">{item.platform} · {item.category}</span>
@@ -472,14 +448,15 @@ const countBy = (key: 'platform' | 'category', value: string) =>
       var empty = document.getElementById('gridEmpty');
       if (!rows.length || !cards.length) return;
 
-      var state = { platform: 'all', category: 'all' };
+      var state = { platform: 'all', category: 'all', bus: 'all' };
 
       function apply() {
         var shown = 0;
         cards.forEach(function (card) {
           var ok =
             (state.platform === 'all' || card.dataset.platform === state.platform) &&
-            (state.category === 'all' || card.dataset.category === state.category);
+            (state.category === 'all' || card.dataset.category === state.category) &&
+            (state.bus === 'all' || card.dataset.bus === state.bus);
           card.classList.toggle('is-hidden', !ok);
           if (ok) shown++;
         });
