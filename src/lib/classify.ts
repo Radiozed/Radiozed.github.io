@@ -41,6 +41,7 @@ const BUS_RULES: Array<[RegExp, string]> = [
   [/SG90|TB6612|舵机|PWM/i, 'PWM'],
   [/MQTT|OneNET|物联网/i, 'MQTT'],
   [/HC-05|JDY-31|蓝牙|UART|串口/i, 'UART'],
+  [/DC-?DC|Buck|Boost|LDO|电源|防反接|纹波|锂电/i, 'PWR'],
 ];
 
 function haystack(d: Classifiable): string {

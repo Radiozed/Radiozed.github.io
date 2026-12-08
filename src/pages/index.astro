@@ -42,7 +42,7 @@ const entries: Entry[] = [...postEntries, ...plannedEntries];
 /* ── 按数据算出分组，不写死 ── */
 const platformFacets = uniqBy(entries.map((e) => e.platform), 'platform');
 const categoryFacets = uniqBy(entries.map((e) => e.category), 'category');
-const BUS_ORDER = ['I2C', 'SPI', 'UART', 'PWM', '1-Wire', 'MQTT', 'NOTE'];
+const BUS_ORDER = ['I2C', 'SPI', 'UART', 'PWM', '1-Wire', 'MQTT', 'PWR', 'NOTE'];
 const busFacets = [...new Set(entries.map((e) => e.bus))].sort(
   (a, b) => (BUS_ORDER.indexOf(a) < 0 ? 99 : BUS_ORDER.indexOf(a)) - (BUS_ORDER.indexOf(b) < 0 ? 99 : BUS_ORDER.indexOf(b))
 );
